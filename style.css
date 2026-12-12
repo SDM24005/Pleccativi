@@ -1,0 +1,47 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  touch-action: none;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-home{
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 3vh;
+    color: black;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+.text-home{
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 3vh;
+    color: black;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+
+.frame-header {
+  position: relative;
+  left: 2vh;
+  height: 15vh;
+  width: 40vh;
+  border: 2px dotted invisible;
+}
+
+.frame {
+  position: relative;
+  left: 2vh;
+  height: 25vh;
+  width: 20vh;
+  border: 2px dotted invisible;
+}
