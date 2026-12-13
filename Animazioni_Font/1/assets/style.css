@@ -1,4 +1,3 @@
-/* il font variabile Unica: l'asse wght è lo spessore, da 100 a 900 */
 @font-face {
   font-family: "Unica Var";
   src: url("unica.woff2") format("woff2");
@@ -18,7 +17,6 @@ body {
   height: 100%;
   background: #dddddd;
   color: #6d6d6d;
-  touch-action: none;
 }
 
 .title {
@@ -46,15 +44,13 @@ body {
 
 .frame {
   position: relative;
-  height: min(60vh, calc((100vw - 80px) * 10 / 7));
-  max-height: 60vh;
+  height: 60vh;
   aspect-ratio: 7 / 10;
 }
 
 @media (max-width: 768px) {
   .frame {
-    width: min(70vw, calc(60vh * 7 / 10));
-    max-width: 70vw;
+    width: 70vw;
     height: auto;
   }
 }
@@ -62,132 +58,200 @@ body {
 #sheet {
   width: 100%;
   height: 100%;
-  background: #000;
+  background: #ffffff;
   position: relative;
   overflow: hidden;
-}
-
-/* il foglio diventa un "contenitore": così cqw e cqh si misurano sul foglio */
-#sheet {
   container-type: size;
 }
-
-
-.grid {
-  display: grid;
-  height: 100%;
-
-  /* 6 colonne perfettamente uguali */
-  grid-template-columns: repeat(6, 1fr);
-
-  /* 5 righe progressivamente più piccole dall'alto verso il basso */
-  grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
-}
-
-.cell {
-  /* Rende la singola cella un contenitore misurabile da .glyph tramite cqw e cqh */
-  container-type: size;
-
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border-right: 1px solid #fff;
-  border-bottom: 1px solid #fff;
-}
-
-
-/* @keyframes grid-wave {
-  0% {
-    grid-template-columns: 3.2fr 1.8fr 1.1fr 0.7fr 0.5fr 0.4fr;
-  }
-  20% {
-    grid-template-columns: 1.8fr 3.2fr 1.8fr 1.1fr 0.7fr 0.5fr;
-  }
-  40% {
-    grid-template-columns: 1.1fr 1.8fr 3.2fr 1.8fr 1.1fr 0.7fr;
-  }
-  60% {
-    grid-template-columns: 0.7fr 1.1fr 1.8fr 3.2fr 1.8fr 1.1fr;
-  }
-  80% {
-    grid-template-columns: 0.5fr 0.7fr 1.1fr 1.8fr 3.2fr 1.8fr;
-  }
-  100% {
-    grid-template-columns: 0.4fr 0.5fr 0.7fr 1.1fr 1.8fr 3.2fr;
-  }
-} */
-
-/* la lettera dentro la cella */
-.glyph {
-  color: #fff;
-  font-size: 5vh; /* 12% della larghezza del foglio */
-  line-height: 1;
-  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-variation-settings: "wght" 100;
-
-  /* nome, durata, andamento, ripetizione infinita, avanti e indietro */
-  animation: 
-    weight 1s ease-in infinite alternate,
-    corpo 1s ease-out infinite alternate;
-
-  /* l'onda: ogni lettera parte un po' prima della precedente.
-     --i è il numero della lettera (A = 0, B = 1 ...), 0.1s è il ritardo tra una e l'altra */
-  animation-delay: calc(var(--i) * -0.3s);
-}
-
-/* a 0% la lettera è sottile, al 100% è grassetto; poi torna indietro da sola */
-@keyframes weight {
-  from { font-variation-settings: "wght" 100; }
-  to   { font-variation-settings: "wght" 900; }
-}
-
-/* a 0% la lettera è sottile, al 100% è grassetto; poi torna indietro da sola */
-@keyframes corpo {
-  from { font-size: 1vh; }
-  to   { font-size: 12vh; }
-}
-/* gli angoli del foglio */
 
 .crop {
-	position: absolute;
-	width: 14px;
-	height: 14px;
-	pointer-events: none;
+  position: absolute;
+  width: 14px;
+  height: 14px;
 }
 
 .tl {
-	left: 0;
-	top: -18px;
-	border-right: 1px solid #8a8a8a;
-	border-bottom: 1px solid #8a8a8a;
-	transform: translateX(-100%);
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
 }
 
 .tr {
-	right: 0;
-	top: -18px;
-	border-left: 1px solid #8a8a8a;
-	border-bottom: 1px solid #8a8a8a;
-	transform: translateX(100%);
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
 }
 
 .bl {
-	left: 0;
-	bottom: -18px;
-	border-right: 1px solid #8a8a8a;
-	border-top: 1px solid #8a8a8a;
-	transform: translateX(-100%);
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
 }
 
 .br {
-	right: 0;
-	bottom: -18px;
-	border-left: 1px solid #8a8a8a;
-	border-top: 1px solid #8a8a8a;
-	transform: translateX(100%);
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.grid {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-columns: 1fr;
+  animation: griglia 2s ease-in-out infinite;
+}
+
+@keyframes griglia {
+  0%, 100% {
+    grid-template-rows: 31fr 26fr 21fr 16.5fr 12.5fr 9.5fr 7fr;
+  }
+  50% {
+    grid-template-rows: 7fr 9.5fr 12.5fr 16.5fr 21fr 26fr 31fr;
+  }
+}
+
+.row {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.row:nth-child(odd) {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.row:nth-child(even) {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.glyph {
+  position: absolute;
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 0.85;
+  white-space: nowrap;
+}
+
+.r1 .glyph { animation: riga1 2s ease-in-out infinite; }
+.r2 .glyph { animation: riga2 2s ease-in-out infinite; }
+.r3 .glyph { animation: riga3 2s ease-in-out infinite; }
+.r4 .glyph { animation: riga4 2s ease-in-out infinite; }
+.r5 .glyph { animation: riga5 2s ease-in-out infinite; }
+.r6 .glyph { animation: riga6 2s ease-in-out infinite; }
+.r7 .glyph { animation: riga7 2s ease-in-out infinite; }
+
+@keyframes riga1 {
+  0%, 100% {
+    font-size: 30cqw;
+    font-variation-settings: "wght" 900;
+    left: 3.5cqw;
+    transform: translateX(0%);
+  }
+  50% {
+    font-size: 7cqw;
+    font-variation-settings: "wght" 120;
+    left: calc(100% - 3.5cqw);
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes riga2 {
+  0%, 100% {
+    font-size: 25cqw;
+    font-variation-settings: "wght" 770;
+    left: 3.5cqw;
+    transform: translateX(0%);
+  }
+  50% {
+    font-size: 9.5cqw;
+    font-variation-settings: "wght" 220;
+    left: calc(100% - 3.5cqw);
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes riga3 {
+  0%, 100% {
+    font-size: 20.5cqw;
+    font-variation-settings: "wght" 620;
+    left: 3.5cqw;
+    transform: translateX(0%);
+  }
+  50% {
+    font-size: 12.5cqw;
+    font-variation-settings: "wght" 350;
+    left: calc(100% - 3.5cqw);
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes riga4 {
+  0%, 100% {
+    font-size: 16.5cqw;
+    font-variation-settings: "wght" 470;
+    left: 3.5cqw;
+    transform: translateX(0%);
+  }
+  50% {
+    font-size: 16.5cqw;
+    font-variation-settings: "wght" 470;
+    left: calc(100% - 3.5cqw);
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes riga5 {
+  0%, 100% {
+    font-size: 12.5cqw;
+    font-variation-settings: "wght" 350;
+    left: 3.5cqw;
+    transform: translateX(0%);
+  }
+  50% {
+    font-size: 20.5cqw;
+    font-variation-settings: "wght" 620;
+    left: calc(100% - 3.5cqw);
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes riga6 {
+  0%, 100% {
+    font-size: 9.5cqw;
+    font-variation-settings: "wght" 220;
+    left: 3.5cqw;
+    transform: translateX(0%);
+  }
+  50% {
+    font-size: 25cqw;
+    font-variation-settings: "wght" 770;
+    left: calc(100% - 3.5cqw);
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes riga7 {
+  0%, 100% {
+    font-size: 7cqw;
+    font-variation-settings: "wght" 120;
+    left: 3.5cqw;
+    transform: translateX(0%);
+  }
+  50% {
+    font-size: 30cqw;
+    font-variation-settings: "wght" 900;
+    left: calc(100% - 3.5cqw);
+    transform: translateX(-100%);
+  }
 }

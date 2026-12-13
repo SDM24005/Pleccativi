@@ -1,9 +1,8 @@
-/* il font variabile Unica: l'asse wght è lo spessore, da 100 a 900 */
 @font-face {
   font-family: "Unica Var";
   src: url("unica.woff2") format("woff2");
   font-weight: 1 1000;
-  font-style: normal;
+  font-style: oblique -15deg 15deg;
 }
 
 * {
@@ -18,7 +17,6 @@ body {
   height: 100%;
   background: #dddddd;
   color: #6d6d6d;
-  touch-action: none;
 }
 
 .title {
@@ -46,15 +44,13 @@ body {
 
 .frame {
   position: relative;
-  height: min(60vh, calc((100vw - 80px) * 10 / 7));
-  max-height: 60vh;
+  height: 60vh;
   aspect-ratio: 7 / 10;
 }
 
 @media (max-width: 768px) {
   .frame {
-    width: min(70vw, calc(60vh * 7 / 10));
-    max-width: 70vw;
+    width: 70vw;
     height: auto;
   }
 }
@@ -62,148 +58,108 @@ body {
 #sheet {
   width: 100%;
   height: 100%;
-  background: #fff;
+  background: #ffffff;
   position: relative;
   overflow: hidden;
+  container-type: size;
 }
-
-/* la griglia occupa tutto il foglio ed è fatta di 4 righe */
-.grid {
-  height: 100%;
-}
-
-/* una riga: alta un quarto del foglio, con una linea sotto (tranne l'ultima) */
-.row {
-	display: flex;
-	height: 25%;
-	border-bottom: 1px solid #000;
-}
-
-.row:last-child {
-	border-bottom: 0;
-}
-
-/* una cella: occupa lo spazio della riga, divisa in parti uguali, con la lettera al centro */
-.cell {
-	flex: 1;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-}
-
-/* una linea tra una cella e quella accanto */
-.cell + .cell {
-	border-left: 1px solid #000;
-}
-
-/* la lettera */
-.glyph {
-	color: #000;
-	font-size: 120px;
-	line-height: 100%;
-	font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
-	font-variation-settings: "wght" 100;
-}
-
-/* una griglia piccola dentro la cella: 2 colonne e 2 righe, alta quanto tutta la riga */
-.mini {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	grid-template-rows: 1fr 1fr;
-	width: 100%;
-	height: 100%;
-}
-
-/* ogni lettera sta al centro del suo quarto */
-.mini .glyph {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-size: 50px;
-}
-
-/* le linee della griglia piccola: a destra delle lettere nella prima colonna (1ª e 3ª),
-	e sotto le lettere nella prima riga (1ª e 2ª) */
-.mini .glyph:nth-child(odd) {
-	border-right: 1px solid #000;
-}
-
-.mini .glyph:nth-child(1){
-	border-bottom: 1px solid #000;
-}
-.mini .glyph:nth-child(2) {
-	border-bottom: 1px solid #000;
-}
-
-/* due animazioni: la lettera sceglie quale usare con la classe .weight o .italic.
-	durata, andamento, ripetizione infinita, avanti e indietro */
-.weight {
-	animation: weight 2s ease-in-out infinite alternate;
-}
-
-.italic {
-	animation: italic 2s ease-in-out infinite alternate;
-}
-
-.width {
-	animation: width 2s ease-in-out infinite alternate;
-}
-
-
-/* da sottile (100) a grassetto (100), poi torna indietro da sola */
-@keyframes weight {
-	from { font-variation-settings: "wght" 100; }
-	to { font-variation-settings: "wght" 900; }
-}
-
-/* da sottile e dritta a grassetta e corsiva, poi torna indietro da sola */
-@keyframes italic {
-	from { font-variation-settings: "wght" 100, "ital" 0; }
-	to { font-variation-settings: "wght" 100, "ital" 1; }
-}
-/* da stretto (62) a largo (100), poi torna indietro da sola */
-@keyframes width {
-	from { font-variation-settings: "wght" 100, "wdth" 62; }
-	to { font-variation-settings: "wght" 900, "wdth" 100; }
-}
-
-/* gli angoli del foglio */
 
 .crop {
-	position: absolute;
-	width: 14px;
-	height: 14px;
-	pointer-events: none;
+  position: absolute;
+  width: 14px;
+  height: 14px;
 }
 
 .tl {
-	left: 0;
-	top: -18px;
-	border-right: 1px solid #8a8a8a;
-	border-bottom: 1px solid #8a8a8a;
-	transform: translateX(-100%);
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
 }
 
 .tr {
-	right: 0;
-	top: -18px;
-	border-left: 1px solid #8a8a8a;
-	border-bottom: 1px solid #8a8a8a;
-	transform: translateX(100%);
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
 }
 
 .bl {
-	left: 0;
-	bottom: -18px;
-	border-right: 1px solid #8a8a8a;
-	border-top: 1px solid #8a8a8a;
-	transform: translateX(-100%);
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
 }
 
 .br {
-	right: 0;
-	bottom: -18px;
-	border-left: 1px solid #8a8a8a;
-	border-top: 1px solid #8a8a8a;
-	transform: translateX(100%);
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.grid {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-rows: repeat(25, 1fr);
+}
+
+.row {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  border-bottom: 1px solid #ffffff;
+  animation: ondaModuli 2.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.2s);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+@keyframes ondaModuli {
+  0% {
+    grid-template-columns: 0.22fr 0.22fr 0.38fr 5.4fr 0.22fr;
+  }
+  100% {
+    grid-template-columns: 0.22fr 5.4fr 0.38fr 0.22fr 0.22fr;
+  }
+}
+
+.cell {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+.cell + .cell {
+  border-left: 1px solid #ffffff;
+}
+
+.glyph {
+  color: #000000;
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 62cqh;
+  line-height: 1;
+  animation: stileRiga 2.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.2s);
+}
+
+@keyframes stileRiga {
+  0% {
+    font-variation-settings: "wght" 200, "slnt" 0;
+    transform: skewX(0deg);
+  }
+  100% {
+    font-variation-settings: "wght" 900, "slnt" -12;
+    transform: skewX(-12deg);
+  }
 }
