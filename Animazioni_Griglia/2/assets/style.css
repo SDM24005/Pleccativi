@@ -54,9 +54,10 @@ body {
 #sheet {
   width: 100%;
   height: 100%;
-  background: #fff;
+  background: #000000;
   position: relative;
-  /* overflow: hidden; */
+  overflow: hidden;
+  padding: 3px;
 }
 
 .crop {
@@ -98,248 +99,77 @@ body {
   transform: translateX(100%);
 }
 
-/* ABSOLUTE LINES */
-/* .line {
-  position: absolute;
-  width: 100%;
-  height: 1px;
-  background-color: #000000;
-  left: 0;
-  transition: top 1s cubic-bezier(0.8, 0, 0.2, 1), background-color 2s ease-out;
-}
-.line-vertical {
-  position: absolute;
-  height: 100%;
-  width: 1px;
-  background-color: #000000;
-  top: 0;
-} */
-
-/* #sheet:hover .line,
-#sheet:hover .line-vertical {
-  background-color: #ff0000;
-} */
-
-@keyframes changeTop {
-  0% {
-    top: 20px;
-  }
-  50% {
-    top: 50%;
-  }
-  100% {
-    top: 20px;
-  }
-}
-
-.top {
-  top: 20px;
-  height: 20px;
-  /* animation: changeTop 2s ease-in-out infinite; */
-}
-/* .top:hover {
-  background-color: #ff0000;
-} */
-.center {
-  top: 50%;
-}
-.bottom {
-  top: calc(100% - 20px);
-}
-
-.left {
-  left: 20px;
-}
-.middle {
-  left: 50%;
-}
-.right {
-  /* left: calc(100% - 20px); */
-  right: 20px;
-}
-
-/* FLEX */
-.flex {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 208%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  flex-direction: row;
-  justify-content: space-between;
-  animation: myTransform 6s ease-out infinite;
-  /* transform-origin: top left; */
-}
-
-@keyframes myTransform {
-  0% {
-    /* transform: scale(100%); */
-    /* transform: rotate(0deg); */
-    /* transform: skewX(0); */
-    /* transform: scaleX(100%); */
-    transform: scale(100%) rotate(90deg);
-  }
-  50% {
-    /* transform: scale(150%); */
-    /* transform: rotate(45deg); */
-    /* transform: skewX(25deg); */
-    /* transform: scaleX(150%); */
-    transform: scale(100%) rotate(-90deg);
-  }
-  100% {
-    /* transform: scale(100%); */
-    /* transform: rotate(0deg); */
-    /* transform: skewX(0); */
-    /* transform: scaleX(100%); */
-    transform: scale(100%) rotate(90deg);
-  }
-}
-
-.flex-vertical {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  flex-direction: row;
-  justify-content: space-between;
-  overflow: hidden;
-}
-
-
-.line {
-  height: 100%;
-  width: 1px;
-  background-color: #000000;
-}
-
-.line-horiz {
-  width: 100%;
-  height: 1px;
-  background-color: #000000;
-}
-
-@keyframes move {
-  0%, 100% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(20px);
-  }
-  75% {
-    transform: translateX(-20px);
-  }
-}
-/* .moving {
-  animation: move 2s ease-in-out infinite;
-} */
-
-/* GRID */
+/* Griglia: altezza progressiva dalla riga più fina (alto) alla più spessa (basso) */
 .grid {
-  position: absolute;
-  top: 0;
-  left: 0;
   width: 100%;
   height: 100%;
   display: grid;
-   /* grid-template-columns: 1fr 2fr 1fr 1fr 1fr;
-  grid-template-rows: 1fr 2fr 1fr 2fr; */
-  transition: all 1s cubic-bezier(0.8, 0, 0.2, 1);
-  animation: changeGrid 3s ease-out infinite;
+  grid-template-rows: 0.35fr 0.6fr 1fr 1.6fr 2.5fr 3.95fr;
+  gap: 3px;
 }
 
-@keyframes changeGrid {
-  0% {
-    grid-template-columns: 0.5fr 15fr 0.5fr 2fr 0.5fr;
-    grid-template-rows: 0.5fr 4fr 0.5fr 9fr;
-  }
-  20% {
-    grid-template-columns: 8fr 2fr 0.5fr 0.5fr 0.5fr;
-    grid-template-rows: 9fr 0.5fr 2fr 0.5fr;
-  }
-  40% {
-    grid-template-columns: 0.5fr 3fr 15fr 0.5fr 0.5fr;
-    grid-template-rows: 0.5fr 0.5fr 10fr 0.5fr;
-  }  
-  60% {
-    grid-template-columns: 0.5fr 3fr 0.5fr 10fr 0.5fr;
-    grid-template-rows: 0.5fr 8fr 2fr 0.5fr;
-  }
-  80% {
-    grid-template-columns: 0.5fr 3fr 0.5fr 2fr 10fr;
-    grid-template-rows: 0.5fr 4fr 10fr 1fr;
-  }
-  100% {
-    grid-template-columns: 0.5fr 15fr 0.5fr 2fr 0.5fr;
-    grid-template-rows: 0.5fr 4fr 0.5fr 10fr;
-  }
-}
-
-/* .grid:hover {
-  grid-template-columns: 40% 20% 40%;
-  grid-template-rows: 2fr 1fr 2fr 1fr;
-} */
-
-.line {
+.row {
+  width: 100%;
   height: 100%;
-  width: 1px;
-  background-color: #aa2424;
+  min-height: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.row-1 { animation: waveLeftToRight 1s ease-in infinite; }
+.row-2 { animation: waveRightToLeft 2s ease-in infinite; }
+.row-3 { animation: waveCenterOut   4s ease-in infinite; }
+.row-4 { animation: waveLeftToRight 6s ease-in infinite -3s; }
+.row-5 { animation: waveRightToLeft 8s ease-in infinite -5s; }
+.row-6 { animation: waveEdgesIn     10s ease-in infinite; }
+
+@keyframes waveLeftToRight {
+  0%, 100% { 
+    grid-template-columns: 14fr 4.4fr 1.6fr 0.7fr 0.5fr 0.4fr 0.2fr 0.2fr; 
+  }
+  33% { 
+    grid-template-columns: 0.5fr 1.6fr 4.4fr 11.5fr 2.4fr 0.8fr 0.5fr 0.3fr; 
+  }
+  66% { 
+    grid-template-columns: 0.2fr 0.3fr 0.5fr 0.8fr 2.4fr 11.5fr 4.4fr 1.9fr; 
+  }
+}
+
+@keyframes waveRightToLeft {
+  0%, 100% { 
+    grid-template-columns: 0.2fr 0.2fr 0.4fr 0.5fr 0.7fr 1.6fr 4.4fr 14fr; 
+  }
+  33% { 
+    grid-template-columns: 0.3fr 0.5fr 0.8fr 2.4fr 11.5fr 4.4fr 1.6fr 0.5fr; 
+  }
+  66% { 
+    grid-template-columns: 1.9fr 4.4fr 11.5fr 2.4fr 0.8fr 0.5fr 0.3fr 0.2fr; 
+  }
+}
+
+@keyframes waveCenterOut {
+  0%, 100% { 
+    grid-template-columns: 0.3fr 0.6fr 1.6fr 8.5fr 8.5fr 1.6fr 0.6fr 0.3fr; 
+  }
+  50% { 
+    grid-template-columns: 8.5fr 1.6fr 0.6fr 0.3fr 0.3fr 0.6fr 1.6fr 8.5fr; 
+  }
+}
+
+@keyframes waveEdgesIn {
+  0%, 100% { 
+    grid-template-columns: 8.5fr 1.6fr 0.6fr 0.3fr 0.3fr 0.6fr 1.6fr 8.5fr; 
+  }
+  50% { 
+    grid-template-columns: 0.3fr 0.6fr 1.6fr 8.5fr 8.5fr 1.6fr 0.6fr 0.3fr; 
+  }
 }
 
 .check {
-  height: 100%;
   width: 100%;
-  background-color: #000000;
-  border: 1px solid #000000;
-}
-
-.empty {
   height: 100%;
-  width: 100%;
-  stroke-width: 1px;
-  background-color: transparent;
-  border: 1px solid black;
-}
-
-.big-line-v{
-  height: 200%;
-  width: 1px;
-  background-color: #000000;
-  animation: changeWidth 6s ease-out infinite;
-
-}
-
-@keyframes changeWidth {
-  0% {
-    width: 2px;
-  }
-  50% {
-    width: 18px;
-  }
-  100% {
-    width: 2px;
-  }
-}
-
-.big-line-o{
-  height: 200%;
-  width: 1px;
-  background-color: #000000;
-  animation: changeWidth-o 6s ease-out infinite;
-
-}
-
-@keyframes changeWidth-o {
-  0% {
-    width: 25px;  }
-  50% {
-    width: 2px;
-  }
-  100% {
-    width: 25px;
-  }
+  min-width: 0;
+  min-height: 0;
+  background-color: #ffffff;
+  border-radius: 26px;
 }
