@@ -62,93 +62,132 @@ body {
 #sheet {
   width: 100%;
   height: 100%;
-  background: #fff;
+  background: #000;
   position: relative;
   overflow: hidden;
 }
 
-/* la lettera X al centro del foglio */
-.glyph {
-  position: flex;
-  width: 100%;
+/* il foglio diventa un "contenitore": così cqw e cqh si misurano sul foglio */
+#sheet {
+  container-type: size;
+}
+
+
+.grid {
+  display: grid;
   height: 100%;
+
+  /* 6 colonne perfettamente uguali */
+  grid-template-columns: repeat(6, 1fr);
+
+  /* 5 righe progressivamente più piccole dall'alto verso il basso */
+  grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+}
+
+.cell {
+  /* Rende la singola cella un contenitore misurabile da .glyph tramite cqw e cqh */
+  container-type: size;
+
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  background-color: #000000;
-  font-size: 20vw;
-  line-height: 100%;
+
+  border-right: 1px solid #fff;
+  border-bottom: 1px solid #fff;
+}
+
+
+/* @keyframes grid-wave {
+  0% {
+    grid-template-columns: 3.2fr 1.8fr 1.1fr 0.7fr 0.5fr 0.4fr;
+  }
+  20% {
+    grid-template-columns: 1.8fr 3.2fr 1.8fr 1.1fr 0.7fr 0.5fr;
+  }
+  40% {
+    grid-template-columns: 1.1fr 1.8fr 3.2fr 1.8fr 1.1fr 0.7fr;
+  }
+  60% {
+    grid-template-columns: 0.7fr 1.1fr 1.8fr 3.2fr 1.8fr 1.1fr;
+  }
+  80% {
+    grid-template-columns: 0.5fr 0.7fr 1.1fr 1.8fr 3.2fr 1.8fr;
+  }
+  100% {
+    grid-template-columns: 0.4fr 0.5fr 0.7fr 1.1fr 1.8fr 3.2fr;
+  }
+} */
+
+/* la lettera dentro la cella */
+.glyph {
+  color: #fff;
+  font-size: 5vh; /* 12% della larghezza del foglio */
+  line-height: 1;
   font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-variation-settings: "ital" 0, "wdth" 0, "wght" 100;
-  pointer-events: none;
-  border: 1px solid #000000;
-  transform: rotate(0deg);
+  font-variation-settings: "wght" 100;
 
-  /* nome dell'animazione, durata, andamento, ripetizione infinita, avanti e indietro */
+  /* nome, durata, andamento, ripetizione infinita, avanti e indietro */
   animation: 
-    rotate 4s ease-in-out infinite,
-    weight 2s ease-in-out infinite alternate;
+    weight 1s ease-in infinite alternate,
+    corpo 1s ease-out infinite alternate;
+
+  /* l'onda: ogni lettera parte un po' prima della precedente.
+     --i è il numero della lettera (A = 0, B = 1 ...), 0.1s è il ritardo tra una e l'altra */
+  animation-delay: calc(var(--i) * -0.3s);
 }
 
-@keyframes rotate {
-  from { transform: rotate(90deg) }
-  to   { transform: rotate(-180deg) }
-  
-}
-
-/* a 0% la X è sottile, al 100% è grassetto; poi torna indietro da sola */
+/* a 0% la lettera è sottile, al 100% è grassetto; poi torna indietro da sola */
 @keyframes weight {
-  from { font-variation-settings: "ital" 0, "wdth" 0, "wght" 100 }
-  to   { font-variation-settings: "ital" 1, "wdth" 100,  "wght" 900 }
+  from { font-variation-settings: "wght" 100; }
+  to   { font-variation-settings: "wght" 900; }
 }
+
+/* a 0% la lettera è sottile, al 100% è grassetto; poi torna indietro da sola */
+@keyframes corpo {
+  from { font-size: 1vh; }
+  to   { font-size: 12vh; }
+}
+/* gli angoli del foglio */
 
 .crop {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  pointer-events: none;
+	position: absolute;
+	width: 14px;
+	height: 14px;
+	pointer-events: none;
 }
 
 .tl {
-  left: 0;
-  top: -18px;
-  border-right: 1px solid #8a8a8a;
-  border-bottom: 1px solid #8a8a8a;
-  transform: translateX(-100%);
+	left: 0;
+	top: -18px;
+	border-right: 1px solid #8a8a8a;
+	border-bottom: 1px solid #8a8a8a;
+	transform: translateX(-100%);
 }
 
 .tr {
-  right: 0;
-  top: -18px;
-  border-left: 1px solid #8a8a8a;
-  border-bottom: 1px solid #8a8a8a;
-  transform: translateX(100%);
+	right: 0;
+	top: -18px;
+	border-left: 1px solid #8a8a8a;
+	border-bottom: 1px solid #8a8a8a;
+	transform: translateX(100%);
 }
 
 .bl {
-  left: 0;
-  bottom: -18px;
-  border-right: 1px solid #8a8a8a;
-  border-top: 1px solid #8a8a8a;
-  transform: translateX(-100%);
+	left: 0;
+	bottom: -18px;
+	border-right: 1px solid #8a8a8a;
+	border-top: 1px solid #8a8a8a;
+	transform: translateX(-100%);
 }
 
 .br {
-  right: 0;
-  bottom: -18px;
-  border-left: 1px solid #8a8a8a;
-  border-top: 1px solid #8a8a8a;
-  transform: translateX(100%);
-}
-
-.grid {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  grid-template-rows: 1fr 1fr 1fr 1fr;
+	right: 0;
+	bottom: -18px;
+	border-left: 1px solid #8a8a8a;
+	border-top: 1px solid #8a8a8a;
+	transform: translateX(100%);
 }
