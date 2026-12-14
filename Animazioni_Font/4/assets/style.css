@@ -78,15 +78,11 @@ body {
   height: 50%;
   overflow: hidden;
   padding: 1.5cqw;
-
   display: grid;
   grid-template-columns: repeat(var(--cols, 1), auto);
   grid-template-rows: repeat(var(--rows, 1), auto);
   justify-content: space-between;
   align-content: space-between;
-
-  /* border-right: 1px solid #fff; */
-  /* border-bottom: 1px solid #fff; */
 }
 
 .cell:has(.glyph:only-child) {
@@ -106,41 +102,55 @@ body {
   align-items: center;
   justify-content: center;
   transform-origin: center center;
-
-  /* animation: weight 1s ease-in-out infinite alternate; */
-  /* animation-delay: calc(var(--i) * -0.3s); */
 }
 
+/* Diagonale 1: alto a sinistra (1) + basso a destra (4) */
 .cell:nth-child(1) .glyph {
   animation:
     rot-1 5s cubic-bezier(0.8, 0, 0.1, 1) infinite,
-    pulse-scale 5s ease-in-out infinite;
-}
-
-.cell:nth-child(2) .glyph {
-  animation:
-    rot-2 5s cubic-bezier(0.8, 0, 0.1, 1) infinite,
-    pulse-scale 5s ease-in-out infinite;
-}
-
-.cell:nth-child(3) .glyph {
-  animation:
-    rot-3 5s cubic-bezier(0.8, 0, 0.1, 1) infinite,
-    pulse-scale 5s ease-in-out infinite;
+    pulse-scale-a 5s ease-in-out infinite;
 }
 
 .cell:nth-child(4) .glyph {
   animation:
     rot-4 5s cubic-bezier(0.8, 0, 0.1, 1) infinite,
-    pulse-scale 5s ease-in-out infinite;
+    pulse-scale-a 5s ease-in-out infinite;
 }
 
-@keyframes pulse-scale {
-  0%, 18%, 25%, 43%, 50%, 68%, 75%, 93%, 100% {
-    scale: 1;
+/* Diagonale 2: alto a destra (2) + basso a sinistra (3) */
+.cell:nth-child(2) .glyph {
+  animation:
+    rot-2 5s cubic-bezier(0.8, 0, 0.1, 1) infinite,
+    pulse-scale-b 5s ease-in-out infinite;
+}
+
+.cell:nth-child(3) .glyph {
+  animation:
+    rot-3 5s cubic-bezier(0.8, 0, 0.1, 1) infinite,
+    pulse-scale-b 5s ease-in-out infinite;
+
+}
+
+@keyframes pulse-scale-a {
+  0%, 18%, 50%, 68%, 100% {
+  scale: 1;
+  font-variation-settings: "wght" 100;
+
   }
-  9%, 34%, 59%, 84% {
-    scale: 1.32;
+  9%, 59% {
+    scale: 1.50;
+    font-variation-settings: "wght" 750;
+  }
+}
+
+@keyframes pulse-scale-b {
+  0%, 25%, 43%, 75%, 93%, 100% {
+    scale: 1;
+    font-variation-settings: "wght" 100;
+  }
+  34%, 84% {
+    scale: 1.50;
+    font-variation-settings: "wght" 750;
   }
 }
 

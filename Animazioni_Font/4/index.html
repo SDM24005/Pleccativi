@@ -3,14 +3,14 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-        <title>Examples 2.4</title>
+        <title>Font 4</title>
         <link rel="stylesheet" href="assets/style.css" />
     </head>
     <body>
         <header id="info">
-            <p class="title">Examples 2.4</p>
-            <p class="title">Fonts</p>
-            <p>Alesandro Soli, Samulele De Mrch</p>
+            <p class="title">Esercizio 2.4</p>
+            <p class="title">Animated glyphs</p>
+            <p>Alessandro Soli, Samulele De March</p>
             <p>Dec 10, 2026</p>
         </header>
         <div class="stage">
@@ -20,8 +20,7 @@
                 <span class="crop bl"></span>
                 <span class="crop br"></span>
                 <div id="sheet">
-                    <!-- Cambia solo data-count per decidere quante lettere ripetere in ogni box -->
-                    <div class="grid" data-count="150">
+                        <div class="grid" data-count="108">
                         <div class="cell" data-letter="A"></div>
                         <div class="cell" data-letter="A"></div>
                         <div class="cell" data-letter="A"></div>
@@ -35,15 +34,12 @@
             const grid = document.querySelector(".grid");
             const count = Math.max(1, parseInt(grid.dataset.count, 10) || 1);
 
-            // Calcola automaticamente colonne e righe mantenendo le proporzioni 7:10 del foglio
             const cols = Math.max(1, Math.round(Math.sqrt(count * 0.7)));
             const rows = Math.ceil(count / cols);
 
-            // Passa colonne e righe al CSS per scalare griglia e font-size
             grid.style.setProperty("--cols", cols);
             grid.style.setProperty("--rows", rows);
 
-            // Genera automaticamente le lettere dentro ciascuno dei 4 quadranti
             document.querySelectorAll(".cell").forEach((cell) => {
                 const letter = cell.dataset.letter || "";
                 cell.innerHTML = Array.from(
