@@ -1,0 +1,181 @@
+@font-face {
+  font-family: "Unica Var";
+  src: url("unica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+}
+
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+}
+
+
+.grid {
+  display: grid;
+  grid-template-columns: 76% 24%;
+  grid-template-rows: 76% 24%;
+  height: 100%;
+  border-top: 5px solid #000000;
+  border-left: 5px solid #000000;
+  animation: gridPingPong 4.5s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+
+
+.grid.is-tracking {
+  animation: none;
+}
+
+.cell {
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border-right: 5px solid #000000;
+  border-bottom: 5px solid #000000;
+  transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cell.is-dominant {
+  background-color: #000000;
+}
+
+
+.glyph {
+  color: #000000;
+  font-size: 65cqmin;
+  line-height: 1;
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-variation-settings: "wght" 400;
+  will-change: font-variation-settings;
+  transition: color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cell.is-dominant .glyph {
+  color: #ffffff;
+}
+
+
+@keyframes gridPingPong {
+  0% {
+    grid-template-columns: 76% 24%;
+    grid-template-rows: 76% 24%;
+  }
+  35% {
+    grid-template-columns: 28% 72%;
+    grid-template-rows: 68% 32%;
+  }
+  70% {
+    grid-template-columns: 70% 30%;
+    grid-template-rows: 26% 74%;
+  }
+  100% {
+    grid-template-columns: 24% 76%;
+    grid-template-rows: 24% 76%;
+  }
+}
+
+
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
