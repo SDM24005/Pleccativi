@@ -12,16 +12,16 @@ Composizioni geometriche ricavate dalla variazione degli spessori di linee verti
 ### Grid 4
 Intersezioni tra linee verticali e orizzontali che creano pattern ipnotici 
 
-### Font 1
+### Animated Glyph 1
 Animazione scalare della scritta ISIAU che alterna la disposizione dei caratteri tra un angolo ridotto e l'intero ingombro della colonna
 
-### Font 2
+### Animated Glyph 2
 Animazione progressiva delle lettere ISIAU che genera un movimento ondulatorio discendente
 
-### Font 3 
+### Animated Glyph 3 
 Griglia dinamica che interagisce e modifica la dimensione delle lettere 
 
-### Font 4 
+### Animated Glyph 4 
 Quattro moduli di lettere con rotazioni alternate e opposte e variazione di dimensioni scattanti
 
 ### AI 1
