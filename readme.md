@@ -1,4 +1,12 @@
-# Descrizione degli sketch
+# Design dei Servizi – Design dell'Interfaccia 2
+
+Repository delle esercitazioni realizzate durante la prima parte del corso **Design dei Servizi - Design dell'Interfaccia 2**, tenuto da **Leonardo Angelucci** e **Carlo Andrea Schlatter** ([unstated.co](https://unstated.co)) per il corso triennale dell'**ISIA U**.
+
+**Autori:** Alessandro Soli, Samuele De March
+
+---
+
+## Descrizione degli sketch
 
 ### Grid 1
 Griglia modulare in bianco e nero con elementi che si espandono e contraggono, alterando la percezione visiva di spessori e ingombri
