@@ -97,7 +97,6 @@ function drawHand(points) {
 function updateWaves() {
   phase -= waveSpeed;
 
-  // Spessore variabile a scatti di 100 unità
   const steppedWeight = Math.round(currentWeight / 100) * 100;
   const clampedWeight = Math.max(100, Math.min(900, steppedWeight));
   const fontSetting = `"ital" 0, "wdth" 100, "wght" ${clampedWeight}`;
@@ -106,13 +105,8 @@ function updateWaves() {
   }
 
   for (let r = 0; r < NUM_ROWS; r++) {
-    // Frequenza calibrata sulle 18 righe per disegnare una curva ben leggibile
-    const rawWave = Math.sin(r * 0.35 + phase);
-    
-    // 9 gradini discreti (-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1):
-    // disegna una forma d'onda progressiva pur facendo scattare i moduli
+    const rawWave = Math.sin(r * 0.35 + phase); 
     const stepWave = Math.round(rawWave * 4) / 4;
-
     const center = Math.max(0.25, 1.4 + stepWave * waveAmplitude);
     const mid = Math.max(0.25, 1.4 - stepWave * (waveAmplitude * 0.45));
     const outer = Math.max(0.2, 1.2 - stepWave * (waveAmplitude * 0.25));

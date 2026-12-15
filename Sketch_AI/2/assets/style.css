@@ -68,7 +68,6 @@ body {
   container-type: size;
 }
 
-/* Griglia 2D di righe e colonne */
 .grid {
   position: absolute;
   inset: 0;
@@ -82,7 +81,6 @@ body {
   mix-blend-mode: normal;
 }
 
-/* Livello tipografico "EASY": bianco sul nero e nero sul bianco */
 .text-layer {
   mix-blend-mode: difference;
   z-index: 2;
@@ -97,7 +95,6 @@ body {
   overflow: hidden;
 }
 
-/* Il tassello nero centrato in mezzo alla cella che cresce orizzontalmente tramite scaleX */
 .check {
   width: 100%;
   height: 100%;
@@ -116,7 +113,6 @@ body {
   user-select: none;
 }
 
-/* anteprima della webcam con overlay, specchiata */
 #cam {
   position: absolute;
   left: 16px;

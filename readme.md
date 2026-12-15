@@ -1,8 +1,10 @@
 # Descrizione degli sketch
 
 ### Grid 1
+Griglia modulare in bianco e nero con elementi che si espandono e contraggono, alterando la percezione visiva di spessori e ingombri
 
 ### Grid 2
+Griglia composta da sei righe di altezza scalare con moduli dagli angoli arrotondati, in cui la velocità e l'intensità del movimento aumentano al ridursi della riga
 
 ### Grid 3
 Composizioni geometriche ricavate dalla variazione degli spessori di linee verticali e orizzontali
@@ -11,8 +13,10 @@ Composizioni geometriche ricavate dalla variazione degli spessori di linee verti
 Intersezioni tra linee verticali e orizzontali che creano pattern ipnotici 
 
 ### Font 1
+Animazione scalare della scritta ISIAU che alterna la disposizione dei caratteri tra un angolo ridotto e l'intero ingombro della colonna
 
 ### Font 2
+Animazione progressiva delle lettere ISIAU che genera un movimento ondulatorio discendente
 
 ### Font 3 
 Griglia dinamica che interagisce e modifica la dimensione delle lettere 
@@ -21,8 +25,10 @@ Griglia dinamica che interagisce e modifica la dimensione delle lettere
 Quattro moduli di lettere con rotazioni alternate e opposte e variazione di dimensioni scattanti
 
 ### AI 1
+Composizione tipografica in cui una colonna centrale genera un'onda ritmica regolabile in ampiezza e velocità tramite il movimento delle mani
 
 ### AI 2
+Griglia controllata dall'apertura della bocca che espande due fronti opposti a gradini, invertendo progressivamente i colori di sfondo e lettere
 
 ### AI 3
 L'interazione delle mani varia la dimensione e lo spessore della lettera e ne controlla il movimento  

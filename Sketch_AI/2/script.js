@@ -11,7 +11,7 @@ const NUM_COLS = 10;
 const WORD = ["I", "S", "I", "A", "U"];
 
 let detector;
-let mouthProgress = 0; // 0 = tutto bianco, 1 = tutto nero
+let mouthProgress = 0;
 let timePhase = 0;
 
 function createCells(container) {
@@ -75,15 +75,14 @@ function drawFace(points) {
   ctx.strokeStyle = "lime";
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(points[13].x, points[13].y); // labbro superiore
-  ctx.lineTo(points[14].x, points[14].y); // labbro inferiore
+  ctx.moveTo(points[13].x, points[13].y);
+  ctx.lineTo(points[14].x, points[14].y);
   ctx.stroke();
 }
 
 function updateGrids() {
   timePhase += 0.035;
 
-  // Bocca chiusa: tutto bianco -> quadratini a 0 e font thin (100)
   if (mouthProgress <= 0.005) {
     for (let i = 0; i < checksA.length; i++) {
       checksA[i].el.style.transform = "scaleX(0)";
@@ -93,7 +92,6 @@ function updateGrids() {
     return;
   }
 
-  // Bocca ben aperta: tutto nero -> quadratini pieni e font bold al massimo (900)
   if (mouthProgress >= 0.995) {
     for (let i = 0; i < checksA.length; i++) {
       checksA[i].el.style.transform = "scaleX(1.01)";
@@ -109,15 +107,10 @@ function updateGrids() {
     const rowNorm = r / (NUM_ROWS - 1);
     const colNorm = c / (NUM_COLS - 1);
 
-    // GRIGLIA A: gradientA raggiunge al massimo ~1.44 nell'angolo in basso a sinistra.
-    // Sottraendo 1.44, a mouthProgress ≈ 0 si parte esattamente dalle punte più piccole (0.01)
-    // e si cresce linearmente fino a riempire tutto (1.0) quando mouthProgress = 1.
     const waveA = Math.sin(colNorm * 2.4 - timePhase) * 0.14;
     const gradientA = rowNorm * 0.65 + (1 - colNorm) * 0.65 + waveA;
     const scaleA = map(mouthProgress * 2.44 + gradientA - 1.44, 0, 1, 0, 1);
 
-    // GRIGLIA B (opposta in alto a destra): gradientB raggiunge al massimo ~1.34.
-    // Sottraendo 1.34, anche queste punte partono minuscole e crescono linearmente insieme alla A.
     const waveB = Math.cos(colNorm * 2.4 + timePhase * 0.8) * 0.14;
     const gradientB = (1 - rowNorm) * 0.55 + colNorm * 0.65 + waveB;
     const scaleB = map(mouthProgress * 2.34 + gradientB - 1.34, 0, 1, 0, 1);
@@ -128,7 +121,6 @@ function updateGrids() {
     checksA[i].el.style.transform = `scaleX(${finalScaleA.toFixed(3)})`;
     checksB[i].el.style.transform = `scaleX(${finalScaleB.toFixed(3)})`;
 
-    // Peso del font legato all'espansione dei box neri nella singola cella (100 = thin -> 900 = bold)
     const cellBlackCoverage = Math.min(1, Math.max(scaleA, scaleB));
     const weight = Math.round(map(cellBlackCoverage, 0, 1, 100, 900));
     glyphs[i].style.fontVariationSettings = `"ital" 0, "wdth" 100, "wght" ${weight}`;
@@ -148,13 +140,9 @@ async function detect() {
     const face = faces[0];
     const points = face.keypoints;
 
-    // Grandezza del viso: dalla fronte (10) al mento (152)
     const faceSize = distance(points[10], points[152]);
-
-    // Apertura bocca: dal labbro superiore (13) al labbro inferiore (14)
     const open = distance(points[13], points[14]) / faceSize;
 
-    // Range calibrato: da 0.025 (bocca chiusa) a 0.19 (massima apertura)
     mouthProgress = map(open, 0.025, 0.19, 0, 1);
 
     if (weightEl) {
