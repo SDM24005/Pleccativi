@@ -42,7 +42,7 @@ Il tracciamento del dito indice deforma la struttura della griglia e altera le p
 
 Le registrazioni degli sketch sono nella cartella `/Video`.
 
-Il codice degli sketch è suddiviso per tipologia nelle rispettive cartelle (`/Sketch_Griglia`, `/Sketch_Font`, `/Sketch_AI`), al cui interno sono presenti le cartelle delle singole esercitazioni numerate da `1` a `4`. Ogni esercitazione contiene la seguente struttura:
+Il codice degli sketch è suddiviso per tipologia nelle rispettive cartelle (`/Sketch_Griglia`, `/Sketch_Animated_Glyphs`, `/Sketch_AI`), al cui interno sono presenti le cartelle delle singole esercitazioni numerate da `1` a `4`. Ogni esercitazione contiene la seguente struttura:
 
 ```text
 1/
