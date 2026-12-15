@@ -136,25 +136,31 @@ function updateGrids() {
 }
 
 async function detect() {
+  if (!detector) return;
+
   const faces = await detector.estimateFaces(video, { flipHorizontal: false });
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  weightEl.textContent = "Mouth: no face";
 
-  for (const face of faces) {
+  if (faces.length === 0) {
+    if (weightEl) weightEl.textContent = "Mouth: no face";
+  } else {
+    const face = faces[0];
     const points = face.keypoints;
 
-    // la grandezza del viso: dalla fronte (10) al mento (152)
+    // Grandezza del viso: dalla fronte (10) al mento (152)
     const faceSize = distance(points[10], points[152]);
 
-    // quanto è aperta la bocca: dal labbro superiore (13) a quello inferiore (14)
+    // Apertura bocca: dal labbro superiore (13) al labbro inferiore (14)
     const open = distance(points[13], points[14]) / faceSize;
 
-    // Meno sensibile: richiede un'apertura massima (0.26) per arrivare al 100%
-// Range intermedio (0.015 -> 0.19)
-// Parte da 0.025 (evita scatti a bocca chiusa) fino a 0.19 (massima apertura)
-    mouthProgress = map(open, 0.025, 0.19, 0, 1);      
-    "Mouth: " + Math.round(mouthProgress * 100) + "% (" + open.toFixed(2) + ")";
+    // Range calibrato: da 0.025 (bocca chiusa) a 0.19 (massima apertura)
+    mouthProgress = map(open, 0.025, 0.19, 0, 1);
+
+    if (weightEl) {
+      weightEl.textContent =
+        "Mouth: " + Math.round(mouthProgress * 100) + "% (" + open.toFixed(2) + ")";
+    }
 
     drawFace(points);
   }
